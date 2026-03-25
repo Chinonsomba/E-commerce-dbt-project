@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_subcategory
+    description: >
+      Staged subcategory data sourced from the transaction_data.subcategory table.
+      Each record represents a product subcategory that belongs to a parent category.
+    columns:
+      - name: subcategory_id
+        description: Unique identifier for each subcategory (primary key).
+        tests:
+          - unique
+          - not_null
+
+      - name: subcategory_name
+        description: Descriptive name of the product subcategory.
+        tests:
+          - not_null
+
+      - name: category_id
+        description: Foreign key referencing the parent category.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_category')
+                field: category_id

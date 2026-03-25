@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_product
+    description: >
+      Staged product data sourced from the transaction_data.product table.
+      Each record represents a unique product available in the ecommerce catalogue.
+    columns:
+      - name: product_id
+        description: Unique identifier for each product (primary key).
+        tests:
+          - unique
+          - not_null
+
+      - name: product_name
+        description: Name of the product.
+        tests:
+          - not_null
+
+      - name: category_id
+        description: Foreign key referencing the category this product belongs to.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_category')
+                field: category_id
+
+      - name: subcategory_id
+        description: Foreign key referencing the subcategory this product belongs to.
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_subcategory')
+                field: subcategory_id
+
+      - name: supplier_id
+        description: Foreign key referencing the supplier of this product.
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_supplier')
+                field: supplier_id
+
+      - name: price
+        description: Selling price of the product.
+        tests:
+          - not_null
+
+      - name: description
+        description: Detailed description of the product.

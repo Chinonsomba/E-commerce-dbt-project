@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_returns
+    description: >
+      Staged returns data sourced from the transaction_data.returns table.
+      Each record represents a return request initiated by a customer for an order.
+    columns:
+      - name: return_id
+        description: Unique identifier for each return request (primary key).
+        tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: Foreign key referencing the original order being returned.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: return_date
+        description: The date on which the return was initiated.
+        tests:
+          - not_null
+
+      - name: reason
+        description: The reason provided by the customer for returning the item.
+
+      - name: status
+        description: Current processing status of the return request.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pending', 'approved', 'rejected', 'completed']

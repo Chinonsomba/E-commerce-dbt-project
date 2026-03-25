@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_category
+    description: >
+      Staged category data sourced from the transaction_data.category table.
+      Each record represents a top-level product category used to organise the product catalogue.
+    columns:
+      - name: category_id
+        description: Unique identifier for each category (primary key).
+        tests:
+          - unique
+          - not_null
+
+      - name: category_name
+        description: Descriptive name of the product category.
+        tests:
+          - unique
+          - not_null

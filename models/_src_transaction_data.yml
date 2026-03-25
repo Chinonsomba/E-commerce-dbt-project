@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: transaction_data
+    database: ecommerce_raw_db
+    schema: transaction_data
+    tables:
+      - name: campaign_product_subcategory
+      - name: category
+      - name: customer
+      - name: customer_product_ratings
+      - name: marketing_campaigns
+      - name: order_item
+      - name: orders
+      - name: payment_method
+      - name: product
+      - name: returns
+      - name: subcategory
+      - name: supplier

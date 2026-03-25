@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_payment_method
+    description: >
+      Staged payment method data sourced from the transaction_data.payment_method table.
+      Each record represents a payment method available for customers to use at checkout.
+    columns:
+      - name: payment_method_id
+        description: Unique identifier for each payment method (primary key).
+        tests:
+          - unique
+          - not_null
+
+      - name: payment_method_name
+        description: Descriptive name of the payment method.
+        tests:
+          - unique
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 'Credit Card'
+                  - 'Debit Card'
+                  - 'PayPal'
+                  - 'Bank Transfer'
+                  - 'Cash on Delivery'
+                  - 'Crypto'

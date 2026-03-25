@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_order_item
+    description: >
+      Staged order items data sourced from the transaction_data.order_item table.
+      Each record represents a single line item within an order, linking a product to an order.
+    columns:
+      - name: order_item_id
+        description: Unique identifier for each order line item (primary key).
+        tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: Foreign key referencing the parent order.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: product_id
+        description: Foreign key referencing the product included in this order line.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_product')
+                field: product_id
+
+      - name: quantity
+        description: Number of units of the product ordered.
+        tests:
+          - not_null
+
+      - name: unit_price
+        description: Price per unit of the product at the time of purchase.
+        tests:
+          - not_null

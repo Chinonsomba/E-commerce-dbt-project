@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_campaign_product_subcategory
+    description: >
+      Staged bridge table data sourced from the transaction_data.campaign_product_subcategory table.
+      Each record represents the association between a marketing campaign, a product,
+      and a subcategory being promoted as part of that campaign.
+    columns:
+      - name: campaign_id
+        description: Foreign key referencing the associated marketing campaign.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_marketing_campaigns')
+                field: campaign_id
+
+      - name: product_id
+        description: Foreign key referencing the product being promoted in the campaign.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_product')
+                field: product_id
+
+      - name: subcategory_id
+        description: Foreign key referencing the subcategory associated with the campaign.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_subcategory')
+                field: subcategory_id

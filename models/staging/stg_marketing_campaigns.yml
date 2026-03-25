@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_marketing_campaigns
+    description: >
+      Staged marketing campaign data sourced from the transaction_data.marketing_campaigns table.
+      Each record represents a marketing campaign run to promote products or categories.
+    columns:
+      - name: campaign_id
+        description: Unique identifier for each marketing campaign (primary key).
+        tests:
+          - unique
+          - not_null
+
+      - name: campaign_name
+        description: Name of the marketing campaign.
+        tests:
+          - not_null
+
+      - name: start_date
+        description: The date on which the campaign begins.
+        tests:
+          - not_null
+
+      - name: end_date
+        description: The date on which the campaign ends.
+
+      - name: budget
+        description: Total monetary budget allocated for the campaign.
+        tests:
+          - not_null
+
+      - name: channel
+        description: The marketing channel through which the campaign is delivered.
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - 'Email'
+                  - 'Social Media'
+                  - 'Search'
+                  - 'Display'
+                  - 'Affiliate'
+                  - 'Influencer'

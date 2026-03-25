@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: >
+      Staged customer data sourced from the transaction_data.customer table.
+      Each record represents a unique customer in the ecommerce platform.
+    columns:
+      - name: customer_id
+        description: Unique identifier for each customer (primary key).
+        tests:
+          - unique
+          - not_null
+
+      - name: first_name
+        description: Customer's first name.
+        tests:
+          - not_null
+
+      - name: last_name
+        description: Customer's last name.
+        tests:
+          - not_null
+
+      - name: email
+        description: Customer's email address. Must be unique across all customers.
+        tests:
+          - unique
+          - not_null
+
+      - name: phone
+        description: Customer's contact phone number.
+
+      - name: address
+        description: Customer's street address.
+
+      - name: city
+        description: City of the customer's address.
+
+      - name: country
+        description: Country of the customer's address.
+
+      - name: created_at
+        description: Timestamp when the customer record was first created.
